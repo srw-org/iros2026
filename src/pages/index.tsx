@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet";
 import { css } from "@emotion/react";
 import { TrophyOutlined } from "@ant-design/icons";
 import { Alert, Steps, Timeline } from "antd";
+import LaunchIcon from "@material-ui/icons/Launch";
+import PlayCircleOutline from "@material-ui/icons/PlayCircleOutline";
 
 import PageWrapper from "../components/page-wrapper";
 import { Section, SubSection } from "../components/text-helpers";
@@ -731,9 +733,135 @@ const dayOfFacts: { label: string; value: string }[] = [
 const dayOfLinks: { label: string; href: string; external?: boolean }[] = [
   { label: "Venue Map", href: "https://2026.ieee-iros.org/program/venue_map/", external: true },
   { label: "Agenda", href: "#agenda" },
+  { label: "Talks", href: "#talks" },
   { label: "Accepted Papers", href: "#accepted-papers" },
   { label: "IROS Registration", href: "https://2026.ieee-iros.org/attend/registration/", external: true },
   { label: "Space Robotics Social", href: "https://luma.com/m1oc5nev", external: true },
+];
+
+type Talk = {
+  title: string;
+  speaker?: string;
+  affiliations?: string[];
+  youtubeId: string;
+  paperUrl?: string;
+  badge?: string;
+};
+
+const youtubeWatchUrl = (youtubeId: string) =>
+  `https://www.youtube.com/watch?v=${youtubeId}`;
+
+const youtubeThumbUrl = (youtubeId: string) =>
+  `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
+
+const openReviewForumUrl = (openReviewId: string) =>
+  `https://openreview.net/forum?id=${openReviewId}`;
+
+const openingTalks: Talk[] = [
+  {
+    title: "Opening Remarks",
+    speaker: "Ignacio G. López-Francos",
+    affiliations: ["SETI Institute / UT Austin"],
+    youtubeId: "Wf8CYJQ9-p0",
+  },
+];
+
+const morningTalks: Talk[] = [
+  {
+    title: "Similitude Techniques for Correlating Lunar Rover Performance with Earth Testing",
+    speaker: "Rob Ambrose",
+    affiliations: ["Texas A&M University"],
+    youtubeId: "c-IlBJznFjk",
+    badge: "Keynote",
+  },
+  {
+    title: "From Constellation Coordination to Mission-Scale Digital Twins",
+    speaker: "Giusy Falcone",
+    affiliations: ["University of Michigan"],
+    youtubeId: "YwVunrVE4Ws",
+    badge: "Invited Talk",
+  },
+  {
+    title: "TRUSSES: Temporarily, Robots Unite to Surmount Sandy Entrapments, then Separate",
+    speaker: "Cynthia Sung",
+    affiliations: ["University of Pennsylvania"],
+    youtubeId: "imireQjYVQM",
+    badge: "Invited Talk",
+  },
+  {
+    title: "Shadow Voyager: A Semi-Autonomous Rover for Lunar Ice Mining",
+    speaker: "Brian Yamauchi",
+    affiliations: ["Starpath"],
+    youtubeId: "slHfxPzEA4I",
+    badge: "Industry Lightning Talk",
+  },
+  {
+    title:
+      "GITAI’s Approach to Spacecraft Development: Agile, Vertically Integrated Development Built on Experience in Terrestrial Robotics",
+    speaker: "Yuto Nakanishi",
+    affiliations: ["GITAI"],
+    youtubeId: "mYbN8DOPtEY",
+    badge: "Invited Talk",
+  },
+];
+
+const spotlightTalks: Talk[] = [
+  {
+    title: "Dynamic Symmetry for Orientation-Independent Planetary Mobility",
+    speaker: "Boxi Xia, Jiaxun Liu, Boyuan Chen",
+    youtubeId: "qF6MJHPleD8",
+    paperUrl: openReviewForumUrl("c4uztxmCFB"),
+    badge: "Best Paper",
+  },
+  {
+    title:
+      "In-Situ Reconstruction of the International Space Station Using 3D Gaussian Splatting and Astrobee",
+    speaker: "Hudson Kim, Ryan Soussan, Brian Coltin, Jordan Kam",
+    youtubeId: "LajV8rzG8Ro",
+    paperUrl: openReviewForumUrl("Z2qAyZij5x"),
+    badge: "Spotlight",
+  },
+  {
+    title:
+      "Bridging the Scale Gap: Cross-View Localization from Dense Rover LiDAR to Coarse Lunar DEMs",
+    speaker:
+      "Seongwon Kim, Minseok Song, Seonmo Yang, Soumyadeep Chatterjee, Ryan Soussan, Seokju Lee, Pyojin Kim",
+    youtubeId: "mZYV7f7cqWI",
+    paperUrl: openReviewForumUrl("E4IT4s10s0"),
+    badge: "Best Oral Presentation",
+  },
+  {
+    title:
+      "Rethinking Learned Occupancy in Autonomous Active Mapping with Observation-Gated Filtering",
+    speaker: "Jiahui Zhang, Bonian Han, Gongbo Liang, Yu Zhang",
+    youtubeId: "HRL9uY4Mo2g",
+    paperUrl: openReviewForumUrl("1Bke5T54bv"),
+    badge: "Runner-Up Paper",
+  },
+];
+
+const afternoonTalks: Talk[] = [
+  {
+    title: "Lunar Leaper: Agile Legged Locomotion on the Moon",
+    speaker: "Yusuke Tanaka",
+    affiliations: ["ETH Zurich"],
+    youtubeId: "nTB0YnpeAnU",
+    badge: "Invited Talk",
+  },
+  {
+    title: "AI Robotics for Sustainable Space Exploration",
+    speaker: "Yang Gao",
+    affiliations: ["Hong Kong University of Science and Technology"],
+    youtubeId: "MAgwZ2Vyt50",
+    badge: "Invited Talk",
+  },
+];
+
+const closingTalks: Talk[] = [
+  {
+    title: "Awards + Closing Remarks",
+    youtubeId: "CQZGt_DPz-k",
+  },
 ];
 
 const objectives: { title: string; text: string }[] = [
@@ -931,6 +1059,70 @@ const OrganizerCard = (props: { person: Person }) => {
 
 const driveFileUrl = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 
+const Video = (props: { youtubeId: string; title: string }) => {
+  const url = youtubeWatchUrl(props.youtubeId);
+  return (
+    <a
+      className={style.talkVideo}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src={youtubeThumbUrl(props.youtubeId)}
+        alt={props.title}
+        width={320}
+        loading="lazy"
+        decoding="async"
+        className={style.talkThumb}
+      />
+      <PlayCircleOutline className={style.talkPlay} />
+    </a>
+  );
+};
+
+const TalkItem = (props: { talk: Talk }) => {
+  const { talk } = props;
+  const url = youtubeWatchUrl(talk.youtubeId);
+  return (
+    <div className={style.talkItem}>
+      <Video youtubeId={talk.youtubeId} title={talk.title} />
+      <div className={style.talkBody}>
+        {talk.badge ? <div className={style.talkBadge}>{talk.badge}</div> : null}
+        <div className={style.talkTitle}>{talk.title}</div>
+        {talk.speaker ? (
+          <div className={style.talkSpeaker}>
+            {talk.speaker}
+            {talk.affiliations && talk.affiliations.length
+              ? `, ${talk.affiliations.join(", ")}`
+              : ""}
+          </div>
+        ) : null}
+        <div className={style.talkActions}>
+          <a
+            className={style.talkButton}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch talk <LaunchIcon style={{ fontSize: 16, marginLeft: 6 }} />
+          </a>
+          {talk.paperUrl ? (
+            <a
+              className={style.talkButton}
+              href={talk.paperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View paper <LaunchIcon style={{ fontSize: 16, marginLeft: 6 }} />
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const PaperItem = (props: { paper: AcceptedPaper }) => {
   const { paper } = props;
   const links = [
@@ -1016,20 +1208,12 @@ const Iros2026Page = () => (
       <Alert
         message={
           <>
-            <strong>Registration is open.</strong> Attending the workshop requires a{" "}
-            <strong>workshop ticket</strong>, which is separate from the main IROS 2026
-            conference registration.{" "}
-            <a
-              href="https://2026.ieee-iros.org/attend/registration/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Register for IROS 2026
-            </a>
-            .
+            <strong>The Space Robotics Workshop at IROS 2026 has concluded.</strong> Thank you
+            to our organizing team, speakers, paper authors, and sponsors for making it a
+            success. <a href="#talks">Recordings are now available here</a>.
           </>
         }
-        type="info"
+        type="success"
         showIcon={false}
         style={{ marginTop: "1em" }}
       />
@@ -1240,6 +1424,43 @@ const Iros2026Page = () => (
             </Timeline.Item>
           ))}
         </Timeline>
+      </Section>
+
+      <Section title="Talks">
+        <p>
+          We are excited to make the workshop recordings public to the community.
+          Watch the talks below in program order.
+        </p>
+
+        <SubSection title="Opening Remarks">
+          {openingTalks.map(talk => (
+            <TalkItem key={talk.youtubeId} talk={talk} />
+          ))}
+        </SubSection>
+
+        <SubSection title="Keynote & Morning Invited Talks">
+          {morningTalks.map(talk => (
+            <TalkItem key={talk.youtubeId} talk={talk} />
+          ))}
+        </SubSection>
+
+        <SubSection title="Spotlight Presentations">
+          {spotlightTalks.map(talk => (
+            <TalkItem key={talk.youtubeId} talk={talk} />
+          ))}
+        </SubSection>
+
+        <SubSection title="Afternoon Invited Talks">
+          {afternoonTalks.map(talk => (
+            <TalkItem key={talk.youtubeId} talk={talk} />
+          ))}
+        </SubSection>
+
+        <SubSection title="Awards & Closing Remarks">
+          {closingTalks.map(talk => (
+            <TalkItem key={talk.youtubeId} talk={talk} />
+          ))}
+        </SubSection>
       </Section>
 
       <Section title="Speakers">
