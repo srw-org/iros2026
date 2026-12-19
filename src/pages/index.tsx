@@ -857,6 +857,16 @@ const afternoonTalks: Talk[] = [
   },
 ];
 
+const panelTalks: Talk[] = [
+  {
+    title: "Next-Gen Lunar Robotics: Building and Sustaining a Moon Base",
+    speaker:
+      "Yuto Nakanishi (GITAI), Emma Zemler (NASA Johnson Space Center), Brian Yamauchi (Starpath), Yashwanth Nakka (Georgia Tech)",
+    youtubeId: "x9KSgdUGWxE",
+    badge: "Panel Discussion",
+  },
+];
+
 const closingTalks: Talk[] = [
   {
     title: "Awards + Closing Remarks",
@@ -1452,6 +1462,12 @@ const Iros2026Page = () => (
 
         <SubSection title="Afternoon Invited Talks">
           {afternoonTalks.map(talk => (
+            <TalkItem key={talk.youtubeId} talk={talk} />
+          ))}
+        </SubSection>
+
+        <SubSection title="Panel Discussion">
+          {panelTalks.map(talk => (
             <TalkItem key={talk.youtubeId} talk={talk} />
           ))}
         </SubSection>
