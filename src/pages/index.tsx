@@ -1441,6 +1441,9 @@ const Iros2026Page = () => (
           We are excited to make the workshop recordings public to the community.
           Watch the talks below in program order.
         </p>
+        <p>
+          Shout out to Hudson Kim for helping out with the video editing.
+        </p>
 
         <SubSection title="Opening Remarks">
           {openingTalks.map(talk => (
